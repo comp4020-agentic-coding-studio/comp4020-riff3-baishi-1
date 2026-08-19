@@ -31,35 +31,73 @@
 
       <section id="interact" aria-labelledby="interact-heading">
         <h2 id="interact-heading">The drawing</h2>
-        <figure>
-          <svg
-            id="shrimp-canvas"
-            viewBox="0 0 640 300"
-            role="img"
-            aria-label="An ink drawing of a shrimp, built up stroke by stroke as the slider moves."
-          ></svg>
-          <figcaption class="controls">
-            <label for="stroke-slider">Strokes revealed</label>
-            <input
-              type="range"
-              id="stroke-slider"
-              min="0"
-              max="16"
-              value="0"
-              step="1"
-              data-testid="stroke-slider"
-            />
-            <div class="readout">
-              <span id="stroke-count" data-testid="stroke-count">0 / 16</span>
-            </div>
-            <p
-              id="phase-label"
-              class="sr-only"
-              data-testid="phase-label"
-              aria-live="polite"
-            ></p>
-          </figcaption>
-        </figure>
+        <div class="compare">
+          <figure>
+            <svg
+              id="shrimp-canvas"
+              viewBox="0 0 640 300"
+              role="img"
+              aria-label="An ink drawing of a shrimp, built up stroke by stroke as the slider moves."
+            ></svg>
+            <figcaption class="controls">
+              <label for="stroke-slider">Strokes revealed</label>
+              <input
+                type="range"
+                id="stroke-slider"
+                min="0"
+                max="16"
+                value="0"
+                step="1"
+                data-testid="stroke-slider"
+              />
+              <div class="readout">
+                <span id="stroke-count" data-testid="stroke-count">0 / 16</span>
+              </div>
+              <p
+                id="phase-label"
+                class="sr-only"
+                data-testid="phase-label"
+                aria-live="polite"
+              ></p>
+            </figcaption>
+          </figure>
+          <aside class="reference-card" aria-labelledby="reference-heading">
+            <h3 id="reference-heading">Compare against the real thing</h3>
+            <p>
+              This is one guess at a shrimp, built one stroke at a time by
+              someone who isn't Qi Baishi. His own ink is worth judging it
+              against directly.
+            </p>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:QiBaishiGarnelen.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="reference-image-link"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/QiBaishiGarnelen.jpg/250px-QiBaishiGarnelen.jpg"
+                alt="A Qi Baishi ink painting of shrimp, photographed by Immanuel Giel"
+                class="reference-image"
+                loading="lazy"
+              />
+            </a>
+            <p class="credit">
+              Photograph by Immanuel Giel, via
+              <a
+                href="https://commons.wikimedia.org/wiki/File:QiBaishiGarnelen.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Wikimedia Commons</a
+              >, licensed
+              <a
+                href="https://creativecommons.org/licenses/by-sa/3.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >CC BY-SA 3.0</a
+              >.
+            </p>
+          </aside>
+        </div>
         <noscript>
           <p>
             This page's one interaction needs JavaScript. Without it, imagine

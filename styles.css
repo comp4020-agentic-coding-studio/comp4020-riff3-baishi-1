@@ -32,6 +32,40 @@ header {
   color: var(--ink-soft);
 }
 
+.reference-card {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  background: #fbf8ef;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+
+.reference-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.reference-card a {
+  color: var(--accent);
+}
+
+.reference-card .credit {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.reference-image-link {
+  display: block;
+}
+
+.reference-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--ink-soft);
+}
+
 nav[aria-label="Primary"] {
   display: flex;
   justify-content: center;
@@ -77,14 +111,59 @@ figure {
   padding: 0;
 }
 
+/* Stacked by default (phones get the drawing first, the reference right
+   after it) so neither panel gets squeezed; side-by-side once there's
+   enough width for both to stay readable. */
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (width >= 640px) {
+  .compare {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .compare figure {
+    flex: 3;
+    min-width: 0;
+    margin: 1.5rem 0 0;
+  }
+
+  .compare .reference-card {
+    flex: 2;
+    min-width: 0;
+  }
+}
+
 #shrimp-canvas {
   display: block;
   width: 100%;
   height: auto;
-  background: #fbf8ef;
-  border: 1px solid #ddd3bd;
-  border-radius: 0.25rem;
+  background: var(--paper);
   color: var(--ink);
+}
+
+/* Strokes draw themselves on (paths, via stroke-dashoffset) or land (dots,
+   via scale) rather than snapping in. transform-box/-origin center the eye
+   dots' scale on themselves instead of the SVG's own origin. */
+#shrimp-canvas circle.stroke-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #shrimp-canvas path.stroke-anim {
+    transition: stroke-dashoffset 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+
+  #shrimp-canvas circle.stroke-anim {
+    transition:
+      transform 0.35s cubic-bezier(0.3, 0.7, 0.4, 1),
+      opacity 0.35s ease;
+  }
 }
 
 .controls {
@@ -143,6 +222,16 @@ blockquote p {
 }
 
 blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- unrelated component (not nested in blockquote) */
+.reference-card p {
+  margin: 0 0 0.6rem;
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- unrelated component (not nested in blockquote) */
+.reference-card p:last-child {
   margin-bottom: 0;
 }
 
